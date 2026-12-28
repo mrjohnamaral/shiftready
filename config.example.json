@@ -1,0 +1,1 @@
+{"_comment":"Copy to config.json and set box_path to the folder your Box connector syncs on the Sprite (e.g. /home/sprite/box/shiftready). Or simply set the BOX_PATH environment variable instead. Leave unset for the local data/ fallback.","box_path":""}
