@@ -1,0 +1,418 @@
+"""ShiftReady content bank.
+
+Every topic here is written in the plain language of established, generic
+fire-service training practice -- the kind of points covered in routine
+company drills everywhere. Deliberately absent: statistics, regulation
+numbers, and standard citations. ShiftReady is a training aid, not a
+reference standard; department SOPs always govern.
+
+Each topic is a dict:
+    id        short stable identifier (used in the drill log)
+    title     display title
+    category  grouping used by the weekly summary
+    keywords  extra lookup terms for `ask` mode
+    points    the safety points taught with the topic
+    drill     a five-minute hands-on or walk-through drill
+    prompt    one discussion question to close the drill
+"""
+
+TOPICS = [
+    {
+        "id": "size-up-awareness",
+        "title": "Situational Awareness and the Arrival Size-Up",
+        "category": "Awareness",
+        "keywords": ["size-up", "arrival", "awareness", "scene", "360"],
+        "points": [
+            "Slow down on approach: read smoke, building layout, and occupant activity before committing.",
+            "Do a full walk-around when conditions allow, and say what you see on the radio in plain language.",
+            "Keep asking 'what can hurt us here?' -- conditions change, so the size-up never really ends.",
+            "If something feels wrong, say so early. Speaking up is a skill, not an interruption.",
+        ],
+        "drill": "Pick three recent call addresses from memory. For each, talk through the first three things you would look for in the first thirty seconds after arrival.",
+        "prompt": "What is the easiest detail to miss on a routine call, and how do you catch it?",
+    },
+    {
+        "id": "ppe-checks",
+        "title": "PPE Inspection and Donning",
+        "category": "PPE & SCBA",
+        "keywords": ["ppe", "gear", "turnouts", "helmet", "gloves", "hood", "donning"],
+        "points": [
+            "Inspect gear at the start of the shift: closures, reflective trim, hood, gloves, and helmet all present and serviceable.",
+            "No exposed skin: hood up, collar closed, gloves on, ear flaps down before making entry.",
+            "Practice donning until it is smooth and unhurried -- speed comes from sequence, not rushing.",
+            "Report damaged gear right away; a torn liner or failed closure is a today problem, not a someday problem.",
+        ],
+        "drill": "Timed donning drill: full PPE from street clothes, buddy-check each other, then swap and repeat. Note where each person fumbles and fix the sequence.",
+        "prompt": "Which piece of your own gear is closest to needing attention, and have you reported it?",
+    },
+    {
+        "id": "scba-air",
+        "title": "SCBA Checks and Air Management",
+        "category": "PPE & SCBA",
+        "keywords": ["scba", "air", "pack", "bottle", "cylinder", "breathing", "pass"],
+        "points": [
+            "Check the pack at shift start: cylinder full and on, straps set, mask seal, PASS device armed and sounding.",
+            "Know your own air consumption and check your gauge early and often inside -- not just when the alarm sounds.",
+            "Work as a crew, exit as a crew: the member with the lowest air sets the pace for everyone.",
+            "Leave with reserve to spare. The low-air alarm is a 'you should already be leaving' signal, not a starting gun.",
+        ],
+        "drill": "Blindfolded or eyes-closed pack check: identify cylinder valve, bypass, PASS reset, and buddy-breathing connection by feel. Then a mask seal check, both members.",
+        "prompt": "When did you last check your gauge out of habit rather than because something prompted you?",
+    },
+    {
+        "id": "ladder-safety",
+        "title": "Ladder Safety: Carries, Raises, and Placement",
+        "category": "Ladders",
+        "keywords": ["ladder", "raise", "roof", "climb", "rung", "extension"],
+        "points": [
+            "Call your carry and communicate before you move; most ladder injuries start with a surprise, not a fall.",
+            "Check overhead before every raise -- wires first, then branches, signs, and eaves.",
+            "Set a climbing angle you can test with the arms-out method, heel or foot the base, and tie off when the ladder will stay.",
+            "Climb with three points of contact, tools secured, and lock a leg or use an arm through the rungs when working.",
+        ],
+        "drill": "Two-person raise of the extension ladder against the station or a training wall: verbal commands only, then heel-check the angle and climb to the third rung and back.",
+        "prompt": "What is the most common shortcut you see with ladders, and why does it persist?",
+    },
+    {
+        "id": "hose-handling",
+        "title": "Hose Handling and Line Advancement",
+        "category": "Hose & Water",
+        "keywords": ["hose", "line", "nozzle", "advance", "stretch", "attack"],
+        "points": [
+            "Stretch dry first when you can: flake out kinks, stage extra line at the door, and charge on command, not on assumption.",
+            "Advance as a team -- nozzle operator sets direction, backup feeds line around corners and takes the weight.",
+            "Mind your corners and doorways; a pinched or kinked line quietly steals your water.",
+            "Communicate before opening up, changing position, or shutting down. Surprises with water hurt.",
+        ],
+        "drill": "Stretch the preconnect to a marked point, flake it properly, call for water on the radio (dry run), then advance ten feet around one corner as a two-person team.",
+        "prompt": "Where does line advancement usually break down for your crew -- communication, conditioning, or technique?",
+    },
+    {
+        "id": "radio-discipline",
+        "title": "Radio Discipline and Clear Reports",
+        "category": "Communications",
+        "keywords": ["radio", "communications", "report", "channel", "mayday traffic"],
+        "points": [
+            "Think before you key: who you are, where you are, what you have, what you need -- in that order.",
+            "Short transmissions beat long ones. If it needs a paragraph, it needs a face-to-face.",
+            "Acknowledge orders by repeating the key point back, so the sender knows it landed correctly.",
+            "Keep the channel clear during maydays and urgent traffic; routine traffic waits.",
+        ],
+        "drill": "Each member gives a 15-second arrival report for a described scenario (smoke from a second-floor window, occupants at the curb). Group critiques: complete? clear? anything extra?",
+        "prompt": "What radio habit on your crew causes the most repeat transmissions?",
+    },
+    {
+        "id": "rehab-hydration",
+        "title": "Rehab, Hydration, and Heat Awareness",
+        "category": "Health & Rehab",
+        "keywords": ["rehab", "hydration", "heat", "water", "rest", "cooling"],
+        "points": [
+            "Start hydrating before the call, not at rehab. Thirst means you are already behind.",
+            "Use rehab every time it is set up -- sitting out is professionalism, not weakness.",
+            "Watch your partner for the quiet signs: confusion, clumsiness, stopped sweating, unusual quiet.",
+            "Cool actively in heat: shade, forearms in cool water, gear off. Rest until you are actually recovered, not just less hot.",
+        ],
+        "drill": "Set up the rehab area from the apparatus as it would be at a working incident: seating, water, towels, and a check-in point. Time the setup and note what is missing.",
+        "prompt": "Who on your crew is most likely to skip rehab, and how do you handle that?",
+    },
+    {
+        "id": "apparatus-checks",
+        "title": "Daily Apparatus Checks",
+        "category": "Apparatus",
+        "keywords": ["apparatus", "truck check", "engine", "rig", "inspection", "compartment"],
+        "points": [
+            "Work the same route around the rig every time; a fixed pattern is what makes checks reliable.",
+            "Fluids, tires, lights, and warning devices before compartments -- the rig has to roll before its tools matter.",
+            "Open every compartment you are responsible for and actually touch the critical items; eyes-only checks miss empty and broken.",
+            "Write up deficiencies the same shift. A note passed verbally is a note that gets lost.",
+        ],
+        "drill": "Paired apparatus check with one planted discrepancy agreed by the officer (a closed valve, an empty bracket, a low bottle). See if the checker finds it in the normal route.",
+        "prompt": "Which compartment on your rig do you know least well, and what is in it?",
+    },
+    {
+        "id": "mayday-basics",
+        "title": "Mayday Basics: Calling Early",
+        "category": "Emergency Operations",
+        "keywords": ["mayday", "emergency", "lost", "trapped", "rescue", "rit"],
+        "points": [
+            "Call the mayday early -- when you first know you are in trouble, not after you have tried everything else.",
+            "Give the essentials: who you are, where you are, what you need. Repeat it until acknowledged.",
+            "Conserve air: control your breathing, stay low, stay put if moving makes it worse, and make noise to guide rescuers.",
+            "Activate your PASS and use your light. Help cannot find what it cannot hear or see.",
+        ],
+        "drill": "From a seated position with the pack on, each member transmits a practice mayday with name, location, and situation. Then locate and activate the PASS by feel.",
+        "prompt": "What would make you hesitate to call a mayday, and how do we remove that hesitation?",
+    },
+    {
+        "id": "search-awareness",
+        "title": "Search Awareness: Oriented and Methodical",
+        "category": "Emergency Operations",
+        "keywords": ["search", "rescue", "victim", "orientation", "room"],
+        "points": [
+            "Stay oriented: keep a hand or a tool on a wall, know your way back, and announce your direction to your partner.",
+            "Search the places people actually are: beds, closets, behind doors, and along the path to exits.",
+            "Move methodically room by room; a fast, random search misses the same corners twice.",
+            "Communicate finds and hazards immediately, and mark or report cleared rooms the way your department does it.",
+        ],
+        "drill": "In a darkened training room or with covered mask lenses, search a simple room layout by wall orientation and find a placed object. Swap roles and repeat.",
+        "prompt": "How does your search change when you are told 'everyone is out' -- and should it?",
+    },
+    {
+        "id": "ventilation-awareness",
+        "title": "Ventilation Awareness",
+        "category": "Emergency Operations",
+        "keywords": ["ventilation", "vent", "smoke", "fan", "ppv", "flow path"],
+        "points": [
+            "Ventilation is coordinated, never freelance: it happens on the incident commander's direction, timed with the attack.",
+            "Think in flow paths -- where air comes in, where it goes out, and who is standing in between.",
+            "Open up the right amount in the right place; more holes are not automatically better.",
+            "Watch what the building tells you after venting: smoke behavior changes fast, and so can fire behavior.",
+        ],
+        "drill": "Using a building sketch or the station itself, trace the flow path for a described fire location with two different vent choices and talk through what changes for the attack crew.",
+        "prompt": "What is the most common misunderstanding about ventilation you hear?",
+    },
+    {
+        "id": "water-supply",
+        "title": "Water Supply and Hydrant Basics",
+        "category": "Hose & Water",
+        "keywords": ["hydrant", "water supply", "draft", "tender", "tanker", "supply line"],
+        "points": [
+            "Know your first-due water picture before the call: hydrant locations, dead ends, and where the next supply comes from.",
+            "Flush and check the hydrant as you connect; debris found now is better than debris found at the nozzle.",
+            "Communicate supply status early -- 'we have water' and 'we are on tank water' are very different reports.",
+            "Protect the supply line: watch for traffic, kinks at the curb, and apparatus parked on your own hose.",
+        ],
+        "drill": "Dry hydrant drill: spot the nearest hydrant to the station, walk the connection sequence with the actual fittings, and identify the wrench and adapters used.",
+        "prompt": "Which street in your first-due area worries you most for water supply, and why?",
+    },
+    {
+        "id": "forcible-entry",
+        "title": "Forcible Entry Awareness",
+        "category": "Emergency Operations",
+        "keywords": ["forcible entry", "door", "lock", "irons", "entry", "halligan"],
+        "points": [
+            "Try before you pry: check the door, look for the simple way in, and size up the lock and frame before tools come out.",
+            "Work as a pair -- one on the tool, one controlling the door -- and communicate every strike.",
+            "Control the door once it opens: a door that swings free can change conditions for everyone inside.",
+            "Carry the irons as a set and keep them together; a tool left behind is a tool missing at the next door.",
+        ],
+        "drill": "Tool familiarization: each member assembles the irons, demonstrates the grip and stance on a training door or prop (no strikes), and talks through the sequence.",
+        "prompt": "When is property damage the right call, and who makes it?",
+    },
+    {
+        "id": "scene-lighting",
+        "title": "Scene Lighting and Visibility",
+        "category": "Awareness",
+        "keywords": ["lighting", "night", "visibility", "light", "dark", "reflective"],
+        "points": [
+            "Light the work area early on night calls; most slips and trips happen in the first dark minutes.",
+            "Angle lights to help, not blind: face lighting away from drivers and from crews working toward it.",
+            "Carry your hand light charged and clipped where your hand finds it without looking.",
+            "Be visible to traffic: reflective gear on before you step into any roadway environment.",
+        ],
+        "drill": "Night setup rehearsal (or lights-off in the bay): deploy the scene light to illuminate a work area, then walk it and find three trip hazards the light revealed.",
+        "prompt": "Where does your crew most often end up working in poor light?",
+    },
+    {
+        "id": "roadway-safety",
+        "title": "Roadway and Traffic Incident Safety",
+        "category": "Awareness",
+        "keywords": ["traffic", "roadway", "highway", "vehicle", "blocking", "cones"],
+        "points": [
+            "Position apparatus to shield the work area, and treat every passing lane as live until it is closed.",
+            "High-visibility apparel on before stepping out -- no exceptions for 'just a quick look.'",
+            "Work facing traffic whenever possible, and post a lookout when the task takes your eyes off the road.",
+            "Slow down your own movements: deliberate steps, no running, nothing carried that blocks your view of traffic.",
+        ],
+        "drill": "Walk a mock roadway setup in the parking area: cone pattern, apparatus blocking position, and where each crew member stands. Critique the exposed spots.",
+        "prompt": "What is the riskiest moment of a roadway call for your crew?",
+    },
+    {
+        "id": "cold-weather",
+        "title": "Cold Weather Operations",
+        "category": "Health & Rehab",
+        "keywords": ["cold", "ice", "winter", "frostbite", "frozen", "snow"],
+        "points": [
+            "Watch for ice underfoot at every scene and around the apparatus; falls on ice are quiet, common injuries.",
+            "Keep nozzles and drains cracked or drained as your department directs, so lines and pumps do not freeze.",
+            "Dress in layers under gear, protect ears and fingers during long outdoor tasks, and rotate crews in extreme cold.",
+            "Rehab in cold weather still matters: warm, dry, and out of the wind beats standing around in wet gear.",
+        ],
+        "drill": "Cold-weather walk-through: inspect the rig for winter kit (ice melt, shovel, spare gloves, blankets) and talk through the first three cold-specific steps at a night structure call.",
+        "prompt": "What froze, stuck, or failed on your last cold-weather call?",
+    },
+    {
+        "id": "co-awareness",
+        "title": "Carbon Monoxide Awareness Calls",
+        "category": "EMS & Medical",
+        "keywords": ["carbon monoxide", "co", "meter", "alarm", "gas"],
+        "points": [
+            "Treat every CO alarm as real until a meter says otherwise; bring the meter in on the first entry, every time.",
+            "Symptoms are vague -- headache, nausea, dizziness -- and several sick occupants at once is a strong clue.",
+            "Ventilate and remove occupants as conditions dictate, and think about sources: furnaces, generators, vehicles in garages.",
+            "Your own crew is exposed too. Monitor, rotate, and do not linger in a suspect atmosphere without protection.",
+        ],
+        "drill": "Meter drill: power up the CO meter, bump through its start-up, and talk through the reading reports you would make at zero, low, and high readings.",
+        "prompt": "A CO call at 3 a.m. with a reading of zero -- what do you do before clearing?",
+    },
+    {
+        "id": "ems-size-up",
+        "title": "Medical Calls: Scene Size-Up and First Minutes",
+        "category": "EMS & Medical",
+        "keywords": ["ems", "medical", "patient", "ambulance", "assessment", "medic"],
+        "points": [
+            "Size up on the way in: mechanism, number of patients, hazards, and what extra help you might need -- requested early, not late.",
+            "First impressions count: general appearance, work of breathing, and obvious bleeding get addressed before the detailed assessment.",
+            "Assign roles out loud -- airway, vitals, history, equipment -- so two people do not do one job while another goes undone.",
+            "Communicate with the patient and family as you work; a calm explanation is part of the treatment.",
+        ],
+        "drill": "Tabletop two scenarios (chest pain at home; fall at a care facility). For each, the crew assigns roles and lists the first five actions in order.",
+        "prompt": "What information do you most often wish you had before arriving at a medical call?",
+    },
+    {
+        "id": "lifting-moving",
+        "title": "Lifting and Moving Patients Safely",
+        "category": "EMS & Medical",
+        "keywords": ["lift", "carry", "stair chair", "stretcher", "back", "moving"],
+        "points": [
+            "Plan the move before you lift: route cleared, destination ready, enough hands requested -- extra help is a call away, injuries are not.",
+            "Use legs, keep the load close, and let the device do the work it was designed to do.",
+            "One person calls the lift. Everyone moves on the same count, every time.",
+            "Stairs change everything: slow down, communicate each step, and never let the patient's head end become the low end by accident.",
+        ],
+        "drill": "Move a weighted dummy or volunteer (with consent) from a chair to the stretcher using the stair chair on flat ground, with a designated lift caller. Rotate roles.",
+        "prompt": "Which lift in your response area do you dread, and what would make it safer?",
+    },
+    {
+        "id": "infection-control",
+        "title": "Infection Control and Exposure Awareness",
+        "category": "EMS & Medical",
+        "keywords": ["infection", "exposure", "gloves", "ppe medical", "decon", "cleaning"],
+        "points": [
+            "Gloves on for every patient contact; eye protection when there is any chance of splash. Change gloves between patients and between dirty and clean tasks.",
+            "Treat every call as if exposure is possible -- the routine call is the one that surprises you.",
+            "Clean and disinfect equipment and surfaces after the call, not before the next one.",
+            "Report exposures immediately and document them the same shift; the paperwork clock starts at the exposure, not at your convenience.",
+        ],
+        "drill": "Kit check: inventory the ambulance or first-response bag for gloves in all sizes, eye protection, masks, and disinfectant. Restock anything short and note expiry dates.",
+        "prompt": "Where in your post-call routine is infection control most likely to get skipped?",
+    },
+    {
+        "id": "driving-safety",
+        "title": "Driver Safety: Intersections and Backing",
+        "category": "Apparatus",
+        "keywords": ["driving", "driver", "intersections", "backing", "response", "seatbelt"],
+        "points": [
+            "Seatbelts on before the wheels move -- for everyone, every response, no matter how short.",
+            "Treat every intersection as uncontrolled: slow down, cover the brake, and make eye contact with other drivers before proceeding.",
+            "Backing requires a spotter whenever one is available; if you lose sight of the spotter, stop.",
+            "Arrive alive or do not arrive at all: a few seconds saved never outweigh a crash on the way.",
+        ],
+        "drill": "Backing drill in the lot: driver and spotter work through the hand signals and a stop-on-lost-sight rule over three backing runs. Swap roles each run.",
+        "prompt": "Which intersection in your area demands the most caution, and what makes it dangerous?",
+    },
+    {
+        "id": "tool-familiarity",
+        "title": "Tool Familiarity: Saws, Fans, and Hand Tools",
+        "category": "Apparatus",
+        "keywords": ["tools", "saw", "fan", "chainsaw", "k12", "equipment"],
+        "points": [
+            "Handle every power tool on a schedule, not just at incidents: start it, run it, shut it down, and refuel or recharge it.",
+            "Check chains, blades, and guards before use; a dull or damaged cutting edge is an injury looking for a moment.",
+            "Carry tools by their handles with guards and blades oriented away from your body and your partner.",
+            "Know which tool lives where on your rig -- at 3 a.m. in the rain is the wrong time to go looking.",
+        ],
+        "drill": "Start-up rotation: each member starts one power tool, runs it briefly per department practice, shuts it down correctly, and returns it ready. Note any tool that misbehaves.",
+        "prompt": "Which tool on the rig would you least want to use for the first time at a real call?",
+    },
+    {
+        "id": "ropes-knots",
+        "title": "Ropes, Knots, and Webbing Basics",
+        "category": "Emergency Operations",
+        "keywords": ["rope", "knot", "webbing", "rigging", "haul"],
+        "points": [
+            "Inspect rope and webbing before use: cuts, glazing, chemical damage, and stiff sections all retire a line from service.",
+            "A small set of knots tied perfectly beats a large set tied approximately. Master the core knots your department uses.",
+            "Pad every edge a loaded rope crosses; edges are where ropes fail.",
+            "Keep life-safety rope separate, logged, and protected -- its history is part of its strength.",
+        ],
+        "drill": "Knot rotation against the clock: each member ties the department's core knots, then ties one with gloves on and one with eyes closed. Inspect a length of webbing together.",
+        "prompt": "When did you last tie a knot under real pressure, and how did it go?",
+    },
+    {
+        "id": "command-accountability",
+        "title": "Incident Command and Crew Accountability",
+        "category": "Communications",
+        "keywords": ["command", "ic", "accountability", "par", "assignment", "span of control"],
+        "points": [
+            "Work inside the assignment you were given, and tell command when it is done, when it changes, or when it cannot be done.",
+            "No freelancing: if you see a task that needs doing, route it through command so crews do not duplicate or conflict.",
+            "Answer personnel accountability reports immediately and accurately -- know where every member of your crew is.",
+            "Pass information up as faithfully as orders come down; command can only decide on what it actually knows.",
+        ],
+        "drill": "Tabletop incident with a whiteboard organization chart. The facilitator injects two changes (a crew reassignment, a PAR request) and the group tracks who knows what, when.",
+        "prompt": "What information most often fails to reach command on your incidents?",
+    },
+    {
+        "id": "after-action",
+        "title": "Post-Incident Review: Learning Without Blame",
+        "category": "Awareness",
+        "keywords": ["review", "debrief", "after action", "lessons", "critique"],
+        "points": [
+            "Review soon, while memories are fresh, and keep it about the work -- what happened, what worked, what to change.",
+            "Start with what went right; crews repeat what gets noticed.",
+            "Name specifics, not people: 'the second line was delayed at the stairs' teaches more than blame does.",
+            "Write the lesson down and share it. A lesson that stays in one kitchen conversation helps one crew only.",
+        ],
+        "drill": "Run a ten-minute review of your most recent working call using three questions: what was expected, what actually happened, what changes next time. Capture one written takeaway.",
+        "prompt": "What is one lesson your crew learned the hard way that a new member should hear on day one?",
+    },
+    {
+        "id": "fatigue-readiness",
+        "title": "Fatigue, Sleep, and Shift Readiness",
+        "category": "Health & Rehab",
+        "keywords": ["fatigue", "sleep", "tired", "rest", "readiness", "night"],
+        "points": [
+            "Treat sleep like equipment: you would not start a shift with a half-full air bottle, so do not start one half-rested when you can help it.",
+            "Speak up when fatigue is affecting your work; the crew would rather adjust than find out the hard way.",
+            "Use downtime deliberately -- rest when the shift allows it, so you are ready when it does not.",
+            "Watch partners after rough nights: slowed reactions and short tempers are fatigue talking.",
+        ],
+        "drill": "Crew conversation plus a practical step: each member names one change to their pre-shift routine that protects sleep, and the crew agrees on one station habit that supports rest between calls.",
+        "prompt": "What part of your schedule most reliably wrecks your sleep, and what have you tried?",
+    },
+    {
+        "id": "smoke-alarms",
+        "title": "Smoke Alarms and Home Safety Visits",
+        "category": "Awareness",
+        "keywords": ["smoke alarm", "detector", "home safety", "prevention", "community"],
+        "points": [
+            "Working smoke alarms belong on every level of a home, inside bedrooms, and outside sleeping areas.",
+            "Test alarms monthly and replace the whole unit at the end of its service life -- the date is printed on the back.",
+            "Every household needs an escape plan with two ways out and a meeting place, practiced, not just discussed.",
+            "On home visits, be a teacher, not an inspector: residents who understand the 'why' keep alarms working.",
+        ],
+        "drill": "Practice the two-minute alarm talk: one member plays a resident, the other explains testing, placement, and the escape plan. Then walk the station and check its own alarms.",
+        "prompt": "What reason do residents give most often for a missing or disabled alarm?",
+    },
+    {
+        "id": "electrical-hazards",
+        "title": "Electrical Hazards Awareness",
+        "category": "Awareness",
+        "keywords": ["electrical", "wires", "power", "downed lines", "utility", "shock"],
+        "points": [
+            "Treat every downed line as energized until the utility confirms otherwise -- including lines that are not sparking or moving.",
+            "Keep people and apparatus well back from downed lines and anything touching them, including fences and wet ground.",
+            "Never cut or move service drops or meter equipment; that is the utility's work, and it can wait for them.",
+            "At vehicle incidents, look up and around for lines before anyone touches the vehicle.",
+        ],
+        "drill": "Scenario walk-through: a car into a pole with a line down across the hood. The crew talks through positioning, exclusion zone, notifications, and what nobody touches.",
+        "prompt": "What everyday electrical hazard inside homes gets underestimated most?",
+    },
+]
+
+DISCLAIMER = "Training aid only -- follow your department's SOPs."
+
+AUTHOR_LINE = (
+    "Built by John Amaral, firefighter/EMT-Cardiac, North Kingstown, Rhode Island."
+)
